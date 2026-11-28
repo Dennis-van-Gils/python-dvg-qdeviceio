@@ -1,3 +1,6 @@
 [run]
 concurrency=thread
 timid=true
+source=src
+omit=
+    */shibokensupport/*

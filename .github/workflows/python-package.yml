@@ -50,7 +50,8 @@ jobs:
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
       run: |
-        coverage run ./tests/test_dvg_qdeviceio.py -vv --source=. -m
+        coverage erase
+        coverage run --source=src ./tests/test_dvg_qdeviceio.py
     - name: Upload coverage data to coveralls.io
       run: coveralls --service=github
       env:
