@@ -5,9 +5,9 @@ name: Python package
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "develop", "master" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "develop", "master" ]
 
 jobs:
   build:
@@ -16,8 +16,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11"]
-        qt-lib: [pyqt5, pyqt6]
+        python-version: ["3.12", "3.13", "3.14"]
+        qt-lib: [pyqt6, pyside6]
+        include:
+          - python-version: "3.10"
+            qt-lib: pyqt5
+          - python-version: "3.10"
+            qt-lib: pyside2
+          - python-version: "3.11"
+            qt-lib: pyqt5
+          - python-version: "3.11"
+            qt-lib: pyside2
 
     steps:
     - uses: actions/checkout@v3
@@ -27,6 +36,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
       run: |
+        sudo apt install libegl1
         python -m pip install --upgrade pip
         python -m pip install flake8 pytest coverage coveralls
         python -m pip install ${{ matrix.qt-lib }}
